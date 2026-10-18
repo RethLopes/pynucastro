@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>NSE vs. Direct Integration &#8212; pynucastro 0.0.post1866+gf65f3ff24 documentation</title>
+    <title>NSE vs. Direct Integration &#8212; pynucastro 0.0.post1888+ge2baa29a0 documentation</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=1de37e5e"></script>
+    <script src="_static/documentation_options.js?v=5d09619d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -208,6 +208,7 @@
 <li class="toctree-l1"><a class="reference internal" href="modified-rates.html">Modified Rates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="co-approximations.html">Approximating C and O Burning</a></li>
 <li class="toctree-l1"><a class="reference internal" href="branched-rates.html"><code class="docutils literal notranslate"><span class="pre">BranchedRate</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="beta-limited-rates.html">Î²-limited Rates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="not_in_ydot_term.html">Rate Sequences with Extra Reactants</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced Network Operations</span></p>
@@ -280,6 +281,7 @@
 <li class="toctree-l1"><a class="reference internal" href="rates-devel.html">Working with <code class="docutils literal notranslate"><span class="pre">Rate</span></code> Objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="adding-rates.html">Adding Rates from the Literature</a></li>
 <li class="toctree-l1"><a class="reference internal" href="nets-devel.html">Working with Network Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jac-devel.html">Form of the Jacobian</a></li>
 <li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and Comparing Backends</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -335,6 +337,7 @@
 <li class="toctree-l4"><a class="reference internal" href="pynucastro.rates.alternate_rates.html">pynucastro.rates.alternate_rates module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="pynucastro.rates.approximate_rates.html">pynucastro.rates.approximate_rates module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="pynucastro.rates.aprox_family_rates.html">pynucastro.rates.aprox_family_rates module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pynucastro.rates.beta_limited_rate.html">pynucastro.rates.beta_limited_rate module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="pynucastro.rates.branched_rate.html">pynucastro.rates.branched_rate module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="pynucastro.rates.derived_rate.html">pynucastro.rates.derived_rate module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="pynucastro.rates.files.html">pynucastro.rates.files module</a></li>
@@ -799,6 +802,7 @@ In pynucastro, this is the <a class="reference internal" href="pynucastro.rates.
   starlib rates: 0
   temperature tabular rates: 1
   weak tabular rates: 0
+  beta-limited rates: 0
   approximate rates: 10
   derived rates: 47
   branched rates: 0
@@ -863,7 +867,7 @@ Since we will compare to NSE, we want to use the same screening that NSE uses â€
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/10be4e6a179c855f4bec7a9979dc64a05bd9124c206098906f949632e618a1c0.png" src="_images/10be4e6a179c855f4bec7a9979dc64a05bd9124c206098906f949632e618a1c0.png" />
+<img alt="_images/de148f1a26ed7c85bb25830d3bf2d3e6a1765ce3cd3d46af4acc077e4527654c.png" src="_images/de148f1a26ed7c85bb25830d3bf2d3e6a1765ce3cd3d46af4acc077e4527654c.png" />
 </div>
 </div>
 </section>
@@ -931,7 +935,7 @@ Since we will compare to NSE, we want to use the same screening that NSE uses â€
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/ff797572384f0f2dad3c35acdb1cbf2a1438d09c21c742a5384a8811e1f80077.png" src="_images/ff797572384f0f2dad3c35acdb1cbf2a1438d09c21c742a5384a8811e1f80077.png" />
+<img alt="_images/e8bb73d97672e0199cf6981eb93f970a83d7f9ad84eddd9710f312e0ea2b0f60.png" src="_images/e8bb73d97672e0199cf6981eb93f970a83d7f9ad84eddd9710f312e0ea2b0f60.png" />
 </div>
 </div>
 <p>We see that the plot of absolute and relative difference shows that the mass fraction obtained from direct integration matches with NSE equations to machine precision just as <code class="docutils literal notranslate"><span class="pre">is_NSE_compatible()</span></code> predicted. The differences between the two are largely set by the tolerances of both the NSE solver and the ODE integrator.</p>
@@ -966,7 +970,7 @@ by the total activity of the rate (forward + reverse) by doing <code class="docu
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/084a4fbead87f5785fb95e50c170d60062bc274fd309aa91fb06d219f7c833dd.png" src="_images/084a4fbead87f5785fb95e50c170d60062bc274fd309aa91fb06d219f7c833dd.png" />
+<img alt="_images/a73eb89435b5af9d32f772612b5464b0236b0f74f50457d5c89cf7977f8cf1a4.png" src="_images/a73eb89435b5af9d32f772612b5464b0236b0f74f50457d5c89cf7977f8cf1a4.png" />
 </div>
 </div>
 <p>Here we see that the normalized net rates are all &lt; <span class="math notranslate nohighlight">\(10^{-12}\)</span>, so we are effectively seeing the integration tolerance, and are very close to machine precision.</p>
@@ -1029,7 +1033,7 @@ But letâ€™s verify it by integrating the network.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/3d3232c8569ad8a730409796af60eafb45890691a8f2d0164d45d111f50d308e.png" src="_images/3d3232c8569ad8a730409796af60eafb45890691a8f2d0164d45d111f50d308e.png" />
+<img alt="_images/a97831f7e39d6833a50082f119f406740972cda45b0d2dfdb6921d1875890d19.png" src="_images/a97831f7e39d6833a50082f119f406740972cda45b0d2dfdb6921d1875890d19.png" />
 <img alt="_images/b543456754974a572c6e52e956ee445267dda00ef4d594e788991eca91cea811.png" src="_images/b543456754974a572c6e52e956ee445267dda00ef4d594e788991eca91cea811.png" />
 </div>
 </div>
@@ -1114,8 +1118,8 @@ Letâ€™s verify its prediction by integrating the network.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/8ed165c661581d13a20445adc4187cec7fcf5b887a1bccdd8fa904b8e177d374.png" src="_images/8ed165c661581d13a20445adc4187cec7fcf5b887a1bccdd8fa904b8e177d374.png" />
-<img alt="_images/e739bd2c5ad6c325a9f28d2409042b320c0ad28226ffb33dbc9e92cc41ad8206.png" src="_images/e739bd2c5ad6c325a9f28d2409042b320c0ad28226ffb33dbc9e92cc41ad8206.png" />
+<img alt="_images/34c1edb2771dbb8a1f2fc4535ab31ac119ff7e296bd4e743ac1acd62f568deec.png" src="_images/34c1edb2771dbb8a1f2fc4535ab31ac119ff7e296bd4e743ac1acd62f568deec.png" />
+<img alt="_images/ba89832bd4794284eaf51270514be0ce96aaeb7fe012e9a441de45900e96ab96.png" src="_images/ba89832bd4794284eaf51270514be0ce96aaeb7fe012e9a441de45900e96ab96.png" />
 </div>
 </div>
 <p>The error plot above shows that NSE and integration agrees to machine-precision once again.</p>
